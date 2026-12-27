@@ -1,0 +1,1 @@
+{"flow": {"traffic_direction": "EGRESS", "is_reply": false, "verdict": "FORWARDED", "source": {"namespace": "demo", "workloads": [{"kind": "Deployment", "name": "web"}]}, "destination": {"namespace": "demo", "workloads": [{"kind": "Deployment", "name": "dns"}]}, "l4": {"UDP": {"destination_port": 53}}}}

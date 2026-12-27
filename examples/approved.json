@@ -1,0 +1,10 @@
+{
+  "approved": [
+    {
+      "workload": "demo/Deployment/web",
+      "destination": "demo/Deployment/dns",
+      "port": 53,
+      "protocol": "UDP"
+    }
+  ]
+}

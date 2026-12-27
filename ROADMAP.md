@@ -16,7 +16,7 @@ The proof of concept uses Python's standard library and runs locally on syntheti
 | R04 | Product specification | Draft | Define the MVP input, output, acceptance fixtures, compatibility and exit behavior. |
 | R05 | Architecture | Draft | Review trust boundaries, isolation and failure behavior. Record decisions as ADRs. |
 | R06 | Proof of concept | Implemented | Run the local CLI against passing, failing and invalid fixtures. |
-| R07 | Core engine | Planned | Ingest synthetic Hubble exports from a local Kubernetes lab. Preserve namespace/workload identity and document missing visibility and policy semantics. Keep network-policy updates outside the analysis process. |
+| R07 | Core engine | Partial | [Offline synthetic Hubble subset](docs/cli.md) implemented. Validation against a local Kubernetes lab export remains open. Preserve namespace/workload identity and document missing visibility and policy semantics. Keep network-policy updates outside the analysis process. |
 | R08 | CLI / API | Partial | Version the fixture and output contracts. Add upgrade and invalid-input coverage. |
 | R09 | Web workspace | Planned | Ship a local UI only if pilot feedback shows that it improves the evidence triage workflow. |
 | R10 | Integrations | Planned | Add a local adapter around one reference tool with reproducible fixtures and no mandatory paid credentials. |
