@@ -26,6 +26,19 @@ class EngineTests(unittest.TestCase):
         codes = {item["code"] for item in evaluate(json.loads(fixture.read_text()), fixture)}
         self.assertIn("egress_outside_allowlist", codes)
 
+    def test_ledger_sections_must_be_arrays_of_records(self):
+        for section in ("approved", "observed"):
+            for value in ({}, "", [None], [1]):
+                with self.subTest(section=section, value=value), self.assertRaises(ValueError):
+                    evaluate({"approved": [], "observed": [], section: value}, None)
+
+    def test_protocol_matters_and_repeated_observations_do_not_inflate_findings(self):
+        flow = {"workload": "demo/app", "destination": "demo/dns", "protocol": "UDP", "port": 53}
+        tcp = {**flow, "protocol": "TCP"}
+        self.assertEqual(evaluate({"approved": [flow], "observed": [flow, tcp, tcp]}, None),
+                         [{"code": "egress_outside_allowlist", **tcp}])
+        self.assertEqual(evaluate({"approved": [], "observed": []}, None), [])
+
 
 class CliTests(unittest.TestCase):
     def test_reports_pass(self):
@@ -46,4 +59,12 @@ class CliTests(unittest.TestCase):
             fixture.write_text('{"duplicate": 1, "duplicate": 2}')
             result = cli(fixture)
         self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(json.loads(result.stdout), {"status": "invalid_input", "findings": []})
+
+    def test_empty_object_cannot_pass_as_an_empty_observation_period(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad-ledger.json"
+            path.write_text(json.dumps({"approved": [], "observed": {}}))
+            result = cli(path)
+        self.assertEqual(result.returncode, 2)
         self.assertEqual(json.loads(result.stdout), {"status": "invalid_input", "findings": []})

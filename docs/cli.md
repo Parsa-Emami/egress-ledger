@@ -10,4 +10,6 @@ Run `python3 check.py <fixture.json>` from the repository or pass the absolute p
 
 The output contains a `findings` array. The negative fixture demonstrates `egress_outside_allowlist`.
 
+Both `approved` and `observed` must be arrays of flow objects. Use `[]` for an empty set. An empty string or object is invalid evidence. Matching includes the transport protocol and repeated observations are counted once.
+
 Run `python3 scripts/benchmark.py` for 100 measured evaluator invocations against the checked-in negative fixture after one warm-up. Results are machine-specific. See R12 before comparing performance across systems.
